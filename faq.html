@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="theme-color" content="#061d50"><title>FAQ — Залізний Санта</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif}body{min-height:100vh;background-color:#061d50;background-image:url("assets/santa-bg2.webp");background-position:center center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
+    /* Мобільний хедер */
+    .santa-header {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 1000;
+      width: 100%;
+      height: clamp(96px, 25vw, 132px);
+      overflow: visible;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: clamp(17px, 5vw, 27px) 4.8% 0;
+      background:
+        radial-gradient(ellipse at 52% 115%, rgba(22, 83, 163, .72), transparent 58%),
+        linear-gradient(112deg, #061b49 0%, #08245d 55%, #061b49 100%);
+    }
+
+    .brand {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      top: 50%;
+      left: 18px;
+      transform: translateY(-50%);
+      width: min(270px, 70vw);
+      height: clamp(42px, 13vw, 68px);
+    }
+    .santa-logo {
+      display: block;
+      width: min(100%, 390px);
+      max-height: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .menu-button {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      flex: 0 0 auto;
+      width: 46px;
+      height: 42px;
+      margin-top: 0;
+      border: 1.5px solid rgba(255,255,255,.95);
+      border-radius: 17px;
+      background: rgba(4, 24, 65, .18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu-button span {
+      display: block;
+      width: 100%;
+      height: 3px;
+      border-radius: 5px;
+      background: #fff;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .menu-button[aria-expanded="true"] span:first-child { transform: translateY(8px) rotate(45deg); }
+    .menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-8px) rotate(-45deg); }
+
+    .snow-lights {
+      position: absolute;
+      z-index: 9999;
+      pointer-events: none;
+      left: 0;
+      bottom: -35px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      z-index: 10000;
+      top: calc(100% - 4px);
+      right: 12px;
+      width: min(230px, calc(100vw - 24px));
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 14px;
+      background: #08245d;
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    .mobile-menu.is-open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 14px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      border-radius: 8px;
+    }
+    .mobile-menu a:active { background: rgba(255,255,255,.12); }
+
+    @media (max-width: 360px) {
+      .santa-header { height: 94px; }
+      .brand { left: 18px; width: min(270px, 70vw); }
+      .menu-button { right: 20px; width: 46px; height: 42px; border-radius: 11px; }
+    }
+  
+  .faq-intro {
+    position: relative;
+    z-index: 3;
+    width: min(900px, calc(100% - 40px));
+    margin: clamp(28px, 6vh, 58px) auto 0;
+    padding: 0 0 24px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(0, 12, 42, .45);
+  }
+  .faq-intro h1 {
+    margin: 0 0 16px;
+    font-size: clamp(34px, 7vw, 54px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+  .faq-intro p {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: clamp(16px, 2.5vw, 20px);
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  @media (max-width: 480px) {
+    .faq-intro { width: calc(100% - 36px); margin-top: 30px; }
+    .faq-intro p { line-height: 1.45; }
+  }
+
+
+
+</style>
+<style id="snowfall-styles">
+  #snowfall-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Снег проходит за картой, но остается поверх фонового слоя. */
+    z-index: 2;
+    pointer-events: none;
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #snowfall-canvas { display: none; }
+  }
+</style>
+<style>html,body{touch-action:pan-x pan-y}</style>
+
+<style id="faq-station-card">
+  .faq-accordion { width:min(760px,calc(100% - 40px)); margin: 8px auto 60px; position:relative; z-index:3; }
+  .faq-card { min-width:0; }
+  .faq-question {
+    width:100%; min-height:78px; display:grid; grid-template-columns:minmax(0,1fr) 24px;
+    align-items:center; gap:12px; padding:15px 22px;
+    border:1px solid rgba(255,255,255,.95); border-radius:30px;
+    background:linear-gradient(115deg,#f5f9ff 0%,#dceaff 100%);
+    box-shadow:0 5px 14px rgba(0,10,40,.18),inset 0 1px 0 #fff;
+    color:#08245d; font:800 clamp(15px,3.2vw,18px)/1.25 Arial,sans-serif;
+    text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .faq-chevron { width:23px;height:23px;fill:none;stroke:#071b50;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round; }
+  .faq-question[aria-expanded="true"] { border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent;box-shadow:0 5px 14px rgba(0,10,40,.18),inset 0 1px 0 #fff; }
+  .faq-question[aria-expanded="true"] .faq-chevron { transform:rotate(90deg); }
+  .faq-answer { margin:-1px 0 12px;padding:14px 20px 17px;border:1px solid rgba(255,255,255,.95);border-top:0;border-radius:0 0 30px 30px;background:linear-gradient(115deg,#f5f9ff 0%,#dceaff 100%);color:#08245d;box-shadow:0 5px 14px rgba(0,10,40,.18);font:500 16px/1.5 Arial,sans-serif;text-align:left; }
+  .faq-answer[hidden] { display:none!important; }
+  @media(max-width:480px){.faq-accordion{width:calc(100% - 36px);margin-top:0}.faq-question{min-height:72px;padding:13px 17px;border-radius:26px}.faq-answer{padding:13px 17px 15px;border-radius:0 0 26px 26px;font-size:15px}}
+</style>
+<style id="faq-scroll-layout">
+  body { overflow: hidden; }
+  .faq-scroll-area {
+    position: fixed;
+    z-index: 3;
+    top: clamp(96px, 25vw, 132px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Легке затемнення та розмиття фону лише під текстом і картками FAQ. */
+    background: rgba(2, 12, 38, .22);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* старі версії Edge/IE */
+    padding-bottom: 12px;
+  }
+  .faq-scroll-area::-webkit-scrollbar { display: none; width: 0; height: 0; } /* Chrome, Safari */
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+  .faq-card { width: 100%; }
+  .faq-answer { margin: -1px 0 0; }
+  @media (max-width: 360px) {
+    .faq-scroll-area { top: 94px; }
+  }
+</style>
+
+
+<style id="faq-no-pulse">
+  .faq-question, .faq-question:hover, .faq-question:active, .faq-question:focus, .faq-question:focus-visible,
+  .faq-question[aria-expanded="true"], .faq-question[aria-expanded="true"]:hover, .faq-question[aria-expanded="true"]:active {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    scale: none !important;
+  }
+  .faq-question .faq-chevron {
+    animation: none !important;
+    transition: transform .2s ease !important;
+  }
+  .faq-question[aria-expanded="true"] .faq-chevron {
+    transform: rotate(90deg) !important;
+  }
+</style>
+<style id="desktop-404-placeholder">
+  /* На десктопі замість FAQ показуємо повноекранну заглушку. */
+  @media (min-width: 768px) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background: #061d50 url("assets/404.webp") center center / cover no-repeat;
+    }
+  }
+</style>
+</head><body>
+<header class="santa-header"><a class="brand" href="index.html" aria-label="На головну"><img class="santa-logo" src="assets/santa-logo.png" alt="Залізний Санта"></a><button class="menu-button" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button><img class="snow-lights" src="assets/snow-lights.png" alt="" aria-hidden="true"><nav class="mobile-menu" id="mobile-menu" aria-label="Головне меню"><a href="index.html">Головна</a></nav></header>
+<div class="faq-scroll-area">
+<main class="faq-intro" aria-labelledby="faq-heading">
+  <h1 id="faq-heading">FAQ</h1>
+  <p>Тут зібрані відповіді на найпоширеніші запитання, щоб твоя участь у наймасштабнішому Таємному Санті країни була простою, зрозумілою та сповненою різдвяної магії.</p>
+</main>
+<section class="faq-accordion" aria-label="Питання та відповіді">
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-0">
+      <span>Який термін дії ініціативи «Залізний Санта»?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-0" hidden>Ініціатива триватиме з <strong>06 до 25 грудня 2026 року</strong>.<br><br>
+Реєстрація учасників, автоматичне призначення пар, передача та доставка подарунків відбуватимуться безперервно впродовж усього періоду проведення ініціативи.</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">
+      <span>Як відбувається розподіл пар?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-1" hidden>Після реєстрації чат-бот «УЗ Асистент» забезпечує автоматичне призначення пар між учасниками. Кожен учасник отримує свого адресата, для якого готуватиме подарунок, а також стає отримувачем подарунка від іншого учасника.</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+      <span>Чи гарантовано я отримаю подарунок?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-2" hidden>Так! Головний принцип ініціативи — Win-Win: кожен учасник, який виконує свої зобов'язання та відправляє подарунок своєму адресату, гарантовано отримує подарунок у відповідь.<br><br>
+Саме тому важливо відповідально поставитися до участі та не залишати свого отримувача без святкового сюрпризу.</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+      <span>Який бюджет подарунка?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-3" hidden>Головне в «Залізному Санті» — не вартість подарунка, а увага, турбота та емоції, які ти вкладаєш у його підготовку. Обирай подарунок відповідно до інтересів і побажань свого отримувача.</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+      <span>Які обмеження щодо подарунків?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-4" hidden>Подарунок має бути безпечним, практичним і відповідати корпоративній етиці Укрзалізниці.<br><br>
+Важливо дотримуватися таких правил:
+<ul>
+<li>Максимальна вага пакунка — 1 кг.</li>
+<li>Подарунок не повинен мати образливого, політичного, дискримінаційного або двозначного змісту.</li>
+<li>Пакунок має бути надійно запакований, без порожнин і виступаючих частин.</li>
+<li>Крихкі предмети необхідно додатково захистити.</li>
+<li>На коробці обов'язково має бути закріплена спеціальна адресна наліпка з даними отримувача.</li>
+<li>Не розкривай свою особу — збережи інтригу до моменту вручення подарунка!</li>
+</ul></div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5">
+      <span>Де та як відправити подарунок?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-5" hidden>Ти можеш обрати один із двох способів доставки подарунка:<br><br>
+<strong>Залізницею:</strong>
+<ul>
+<li>Передай подарунок до міні-хабу свого підрозділу, якщо він організований.</li>
+<li>Або самостійно віднеси його до пункту прийому та видачі подарунків на залізничному вокзалі (попередньо перевір, чи працює на твоєму вокзалі Станція Санти).</li>
+<li>Переконайся, що на пакунку є спеціальна адресна наліпка, сформована за допомогою чат-бота «УЗ Асистент».</li>
+</ul>
+Далі подарунок вирушить залізницею до вокзалу призначення, звідки його забере Ельф для вручення отримувачу.<br><br>
+<strong>Укрпоштою:</strong><br>
+Ти також можеш відправити подарунок через будь-яке відділення Укрпошти, використовуючи дані отримувача зі спеціальної наліпки.<br><br>
+На наліпці вже буде зазначено автоматично згенерований промокод, який потрібно використати під час оформлення відправлення. За ним вартість доставки становитиме <strong>0,01 грн (1 копійка)</strong>.</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-6">
+      <span>Як отримати подарунок?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-6" hidden>Коли твій подарунок прибуде до місця призначення, ти отримаєш сповіщення в чат-боті «УЗ Асистент».<br><br>
+Подальше вручення відбувається одним із двох способів:
+<ul>
+<li><strong>Через Ельфа:</strong> волонтер зв'яжеться з тобою телефоном, домовиться про зручний час і доставить подарунок особисто.</li>
+<li><strong>Через Укрпошту:</strong> ти отримаєш подарунок у відповідному відділенні.</li>
+</ul>
+Після отримання не забудь підтвердити це в чат-боті, натиснувши кнопку «Отримав подарунок». Також зможеш залишити подяку своєму Санті та оцінку Ельфу.</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-7">
+      <span>Хто такий Ельф і як ним стати?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-7" hidden>Ельф — це працівник-волонтер Укрзалізниці, який допомагає доставляти подарунки від вокзалу безпосередньо до їхніх отримувачів.<br><br>
+Його завдання — забрати подарунок у пункті прийому та видачі на вокзалі, зв'язатися з отримувачем, організувати вручення та зафіксувати доставку в чат-боті «УЗ Асистент».<br><br>
+Щоб стати Ельфом, потрібно долучитися до команди волонтерів ініціативи. Це чудова можливість не лише отримати святкові емоції, а й особисто подарувати їх своїм колегам!</div>
+  </div>
+  <div class="faq-card">
+    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-8">
+      <span>Що робити, якщо виникла проблема?</span>
+      <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <div class="faq-answer" id="faq-answer-8" hidden>Якщо під час реєстрації, відправлення або отримання подарунка виникли труднощі, скористайся розділом «Маю питання / проблему» в чат-боті «УЗ Асистент».<br><br>
+Опиши ситуацію та зазнач номер посилки (якщо він у тебе є). Координатори ініціативи допоможуть розібратися з проблемою та визначити подальші дії.<br><br>
+Не хвилюйся — головне не залишати ситуацію без уваги та вчасно повідомити про неї організаторів!</div>
+  </div>
+</section>
+</div>
+<canvas id="snowfall-canvas" aria-hidden="true"></canvas>
+<script id="snowfall-animation">
+(() => {
+  const canvas = document.getElementById('snowfall-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let flakes = [];
+  let lastTime = 0;
+
+  const makeFlake = (startAbove = false) => ({
+    x: Math.random() * width,
+    y: startAbove ? -Math.random() * height : Math.random() * height,
+    radius: 1 + Math.random() * 2.5,
+    speed: 22 + Math.random() * 42,
+    drift: 8 + Math.random() * 22,
+    phase: Math.random() * Math.PI * 2,
+    sway: 8 + Math.random() * 20,
+    opacity: 0.28 + Math.random() * 0.58
+  });
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.max(35, Math.min(105, Math.round(width * height / 14500)));
+    flakes = Array.from({ length: count }, () => makeFlake());
+  };
+
+  const draw = (time) => {
+    if (!lastTime) lastTime = time;
+    const delta = Math.min((time - lastTime) / 1000, 0.04);
+    lastTime = time;
+
+    ctx.clearRect(0, 0, width, height);
+    for (const flake of flakes) {
+      flake.y += flake.speed * delta;
+      flake.phase += delta * 0.7;
+      flake.x += (Math.sin(flake.phase) * flake.sway + flake.drift * 0.18) * delta;
+
+      if (flake.y > height + 8) {
+        Object.assign(flake, makeFlake(true));
+        flake.x = Math.random() * width;
+      }
+      if (flake.x > width + 8) flake.x = -8;
+      if (flake.x < -8) flake.x = width + 8;
+
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+      ctx.shadowColor = 'rgba(255,255,255,.55)';
+      ctx.shadowBlur = flake.radius * 2;
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(draw);
+  };
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  requestAnimationFrame(draw);
+})();
+</script>
+<script id="faq-menu-and-zoom-controls">
+(() => {
+  // Аккордеон: одночасно може бути відкрита лише одна картка.
+  const accordion = document.querySelector('.faq-accordion');
+  if (accordion) {
+    accordion.addEventListener('click', event => {
+      const clicked = event.target.closest('.faq-question');
+      if (!clicked || !accordion.contains(clicked)) return;
+      const shouldOpen = clicked.getAttribute('aria-expanded') !== 'true';
+      accordion.querySelectorAll('.faq-question').forEach(question => {
+        const answer = document.getElementById(question.getAttribute('aria-controls'));
+        const isCurrent = question === clicked;
+        question.setAttribute('aria-expanded', String(isCurrent && shouldOpen));
+        if (answer) answer.hidden = !(isCurrent && shouldOpen);
+      });
+
+      // Якщо відповідь виходить за видиму область, прокручуємо лише FAQ-контейнер.
+      if (shouldOpen) {
+        requestAnimationFrame(() => {
+          const answer = document.getElementById(clicked.getAttribute('aria-controls'));
+          const scrollArea = document.querySelector('.faq-scroll-area');
+          if (!answer || !scrollArea) return;
+          const areaRect = scrollArea.getBoundingClientRect();
+          const answerRect = answer.getBoundingClientRect();
+          const safeGap = 18;
+          let delta = 0;
+          if (answerRect.bottom > areaRect.bottom - safeGap) {
+            delta = answerRect.bottom - areaRect.bottom + safeGap;
+          } else if (answerRect.top < areaRect.top + safeGap) {
+            delta = answerRect.top - areaRect.top - safeGap;
+          }
+          if (delta) scrollArea.scrollBy({ top: delta, behavior: 'smooth' });
+        });
+      }
+    });
+  }
+  const button = document.querySelector('.menu-button');
+  const menu = document.getElementById('mobile-menu');
+  if (button && menu) {
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      button.setAttribute('aria-label', isOpen ? 'Відкрити меню' : 'Закрити меню');
+      menu.classList.toggle('is-open', !isOpen);
+    });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        menu.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Відкрити меню');
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.santa-header')) {
+        menu.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Відкрити меню');
+      }
+    });
+  }
+  // Блокуємо жести масштабування та Ctrl/Command + колесо миші.
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(type => {
+    document.addEventListener(type, event => event.preventDefault(), { passive: false });
+  });
+  document.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey) event.preventDefault();
+  }, { passive: false });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && ['+', '-', '=', '0'].includes(event.key)) event.preventDefault();
+  });
+})();
+</script>
+</body></html>
